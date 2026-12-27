@@ -1,0 +1,11 @@
+[package]
+name = "hidraw-keepalive"
+version = "0.1.0"
+edition = "2024"
+description = "Keep selected USB HID vendor interfaces open so wireless dongles do not stall on Linux"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+toml = "0.8"

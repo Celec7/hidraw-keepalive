@@ -1,0 +1,26 @@
+# Example configuration for hidraw-keepalive.
+# Copy to /etc/hidraw-keepalive.toml and edit as needed.
+# If this file does not exist, the built-in ATK A87 Pro profile is used.
+
+version = 1
+
+# How often /sys/class/hidraw is scanned for new/removed devices.
+# Range: 250..=60000 ms. Default: 2000 ms.
+scan_interval_ms = 2000
+
+# Profiles are evaluated in file order, then the built-in atk-a87-pro profile.
+# Match specific vendor usage pages (recommended for known firmware):
+[[profile]]
+name = "atk-a87-pro"
+vid = "0x373b"
+pid = "0x111f"
+select = "usage_pages"
+usage_pages = ["0xFF60", "0xFF59"]
+
+# Or keep every top-level vendor usage page (0xFF00-0xFFFF) of this PID open,
+# which also covers firmware variants whose descriptors changed:
+# [[profile]]
+# name = "atk-a87-pro-any-firmware"
+# vid = "0x373b"
+# pid = "0x111f"
+# select = "vendor"

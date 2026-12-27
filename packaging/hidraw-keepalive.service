@@ -1,0 +1,16 @@
+[Unit]
+Description=Keep selected USB HID vendor interfaces open
+After=systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/hidraw-keepalive run
+Restart=always
+RestartSec=2
+RuntimeDirectory=hidraw-keepalive
+RuntimeDirectoryMode=0755
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
